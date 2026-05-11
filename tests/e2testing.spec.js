@@ -1,0 +1,31 @@
+import{test,expect} from '@playwright/test'
+test.beforeEach('login in Playwright',async({page})=>{
+  await page.goto('https://www.saucedemo.com/')
+})
+
+test('login_valid_credentials',async({page,context})=>{
+const username = page.locator("//input[@id='user-name']")
+  await username.fill("standard_user")
+  const password = page.locator("//input[@id='password']")
+  await password.fill("secret_sauce")
+  const submit1 = page.locator("//input[@id='login-button']")
+  await submit1.click()
+  const addtocart = page.locator("//button[@id='add-to-cart-sauce-labs-bike-light']")
+  await addtocart.click()
+  const cart = page.locator("//a[@data-test='shopping-cart-link']")
+  await cart.click()
+  const checkout = page.locator("//button[@id='checkout']")
+  await checkout.click()
+  const firstname = page.locator("//input[@id='first-name']")
+  await firstname.fill("santa")
+  const lastname = page.locator("//input[@name='lastName']")
+  await lastname.fill("passs")
+  const postalcode = page.locator("//input[@id='postal-code']")
+  await postalcode.fill("234")
+  const continue1 = page.locator("//input[@id='continue']")
+  await continue1.click()
+  const finish = page.locator("//button[@id='finish']")
+  await finish.click()
+  await expect(page.locator('.complete-header')).toHaveText('Thank you for your order!')
+  
+})

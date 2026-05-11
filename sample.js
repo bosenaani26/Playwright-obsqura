@@ -1,0 +1,16 @@
+"use strict";
+console.log('sample type script');
+let msg = "Hello";
+console.log(msg);
+let age = 70;
+console.log(age);
+let isactive = true;
+console.log(isactive);
+let data = "bosena";
+console.log(data);
+let data1 = 123456;
+console.log(data);
+let data2 = "binesh";
+console.log(data2);
+let age1 = 70.5;
+console.log(age1);
